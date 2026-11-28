@@ -23,7 +23,7 @@ jobs:
           node --check receive-webhook/node-express/server.js
           node --check send-message/node/send.mjs
           node --check verify-webhook-signature/cloudflare-workers/worker.js
-          for f in n8n/*.json mcp/*.json verify-webhook-signature/test-vector.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || exit 1; done
+          for f in n8n/*.json n8n/template-official/*.json mcp/*.json verify-webhook-signature/test-vector.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || exit 1; done
           bash -n send-message/curl/send.sh
 
   python:

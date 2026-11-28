@@ -10,6 +10,7 @@ Importable n8n workflows, the same ones published on [waiaconnect.com](https://w
 | `waia-connect-notify-crm.json` | Push incoming messages to a CRM or sheet (generic HTTP node). |
 | `waia-connect-send-template.json` | Send an approved template (`POST /v1/messages`). |
 | `waia-connect-send-template-media.json` | Send a template with a file in the header (by link). |
+| `template-official/` | The customer-service flow prepared for the official n8n template gallery (English-only notes, no disabled nodes, no pinData) + `SUBMISSION.md`. |
 | `waia-connect-ai-assistant.json` | Technical example: wire an LLM to the API (your own AI key). |
 
 **Import:** n8n → *Workflows → ⋮ → Import from File*. Each workflow has a sticky note with its steps.
