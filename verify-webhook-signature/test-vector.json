@@ -1,0 +1,8 @@
+{
+  "description": "Known test vector for X-Connect-Signature-256. The secret is a fake example; never commit a real whsec_ secret.",
+  "algorithm": "sha256=HEX(HMAC_SHA256(secret, timestamp + \".\" + rawBody))",
+  "secret": "whsec_example_secret_do_not_use",
+  "timestamp": "1700000000",
+  "rawBody": "{\"id\":\"evt_test_0001\",\"type\":\"message.received\",\"version\":\"1\",\"data\":{\"message\":{\"type\":\"text\",\"text\":{\"body\":\"hello\"}}}}",
+  "expectedSignature": "sha256=38e001c438951923b40b13e4e6ce4f7cf1d96559aa6a2a92405da1843818abbf"
+}
