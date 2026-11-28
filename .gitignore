@@ -1,0 +1,22 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+.dev.vars
+
+# dependencies / builds
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+vendor/
+.wrangler/
+supabase/.temp/
+supabase/.branches/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
