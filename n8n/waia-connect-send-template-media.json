@@ -1,0 +1,177 @@
+{
+  "name": "WAIA Connect — Enviar una plantilla CON ARCHIVO en el encabezado",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Enviar una plantilla con un archivo (factura, presupuesto, comprobante)\n\nEs el uso más común de una plantilla de utilidad. El archivo **no es parte de la plantilla**: la plantilla aprobada define el **tipo** (documento / imagen / video) y vos elegís el archivo **en cada envío**.\n\n1. En **Config** poné tu `apiBase`, tu API key (`wc_live_…`), la conexión (`conn_…`), el destinatario (`to`), el nombre + idioma de la plantilla, y el **enlace del archivo**.\n2. Ejecutá. El nodo HTTP hace `POST /v1/messages` con un componente `header` **primero** en `components`.\n\n⚠ **El archivo va por ENLACE.** Connect no almacena archivos: hospedalo vos y Meta lo descarga. El enlace tiene que ser **https** y apuntar **directo al archivo** — un link de \"compartir\" de Drive o Dropbox devuelve una página HTML y Meta lo rechaza.\n\n⚠ **El `type` del parámetro lo manda la PLANTILLA, no el archivo.** Si Meta la aprobó con encabezado `DOCUMENT`, va `document` aunque el archivo sea un JPG. `filename` es **sólo** para documentos.\n\n⚠ **Esta plantilla no se crea desde Connect** (sólo encabezados de texto): creala en el Administrador comercial de Meta y sincronizala (`POST /v1/templates/sync`). Después se envía así.\n\nℹ️ Si te olvidás del archivo, Connect corta **antes de Meta** con `422 TEMPLATE_HEADER_MEDIA_REQUIRED` y te dice el componente exacto que falta. Para saber si una plantilla lo necesita: `GET /v1/templates` → `header.format`.\n\n⚠ Guardá tu API key en una credencial de n8n, no en texto plano, si vas a compartir el workflow.",
+        "height": 460,
+        "width": 460
+      },
+      "id": "tplmedia-sticky",
+      "name": "Enviar plantilla con archivo — leeme",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        120
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "tplmedia-trigger",
+      "name": "Ejecutar manualmente",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-base",
+              "name": "apiBase",
+              "type": "string",
+              "value": "https://api.waiaconnect.com"
+            },
+            {
+              "id": "a-key",
+              "name": "apiKey",
+              "type": "string",
+              "value": "wc_live_YOUR_API_KEY"
+            },
+            {
+              "id": "a-conn",
+              "name": "connectionId",
+              "type": "string",
+              "value": "conn_REEMPLAZAR"
+            },
+            {
+              "id": "a-to",
+              "name": "to",
+              "type": "string",
+              "value": "5491100000000"
+            },
+            {
+              "id": "a-tpl",
+              "name": "templateName",
+              "type": "string",
+              "value": "envio_factura"
+            },
+            {
+              "id": "a-lang",
+              "name": "templateLang",
+              "type": "string",
+              "value": "es"
+            },
+            {
+              "id": "a-kind",
+              "name": "headerKind",
+              "type": "string",
+              "value": "document"
+            },
+            {
+              "id": "a-link",
+              "name": "fileLink",
+              "type": "string",
+              "value": "https://tu-servidor.com/facturas/A-1042.pdf"
+            },
+            {
+              "id": "a-fname",
+              "name": "fileName",
+              "type": "string",
+              "value": "Factura A-1042.pdf"
+            },
+            {
+              "id": "a-var1",
+              "name": "var1",
+              "type": "string",
+              "value": "María"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "tplmedia-config",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        300
+      ],
+      "notes": "Placeholders — reemplazá por lo tuyo. headerKind = document | image | video, y tiene que coincidir con el encabezado APROBADO de la plantilla. fileName sólo aplica a document. La API key nunca es real acá."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.apiBase }}/v1/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.apiKey }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $now.toMillis() }}-{{ $itemIndex }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ connectionId: $json.connectionId, to: $json.to, type: 'template', template: { name: $json.templateName, language: $json.templateLang, components: [{ type: 'header', parameters: [ { type: $json.headerKind, [$json.headerKind]: Object.assign({ link: $json.fileLink }, $json.headerKind === 'document' && $json.fileName ? { filename: $json.fileName } : {}) } ] }, { type: 'body', parameters: [ { type: 'text', text: $json.var1 } ] } ] } }) }}",
+        "options": {}
+      },
+      "id": "tplmedia-send",
+      "name": "POST /v1/messages (plantilla + archivo)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        600,
+        300
+      ],
+      "notes": "202 = encolado. 422 TEMPLATE_HEADER_MEDIA_REQUIRED = falta el componente header (details.example trae el que falta). 422 TEMPLATE_HEADER_MEDIA_TYPE_MISMATCH = headerKind no coincide con el encabezado aprobado."
+    }
+  ],
+  "connections": {
+    "Ejecutar manualmente": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "POST /v1/messages (plantilla + archivo)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
