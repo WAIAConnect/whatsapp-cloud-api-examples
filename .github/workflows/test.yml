@@ -1,0 +1,53 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Signature tests (node:crypto + Web Crypto)
+        run: node --test verify-webhook-signature/node/ verify-webhook-signature/cloudflare-workers/
+      - name: Syntax check
+        run: |
+          node --check receive-webhook/node-express/server.js
+          node --check send-message/node/send.mjs
+          node --check verify-webhook-signature/cloudflare-workers/worker.js
+          for f in n8n/*.json mcp/*.json verify-webhook-signature/test-vector.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || exit 1; done
+          bash -n send-message/curl/send.sh
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Signature tests
+        run: python -m unittest discover -s verify-webhook-signature/python -v
+      - name: Lint
+        run: |
+          pip install pyflakes
+          python -m pyflakes verify-webhook-signature/python receive-webhook/python-fastapi send-message/python
+
+  php:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+      - name: Lint
+        run: php -l verify-webhook-signature/php/verify.php && php -l verify-webhook-signature/php/verify_test.php
+      - name: Signature tests
+        run: php verify-webhook-signature/php/verify_test.php
