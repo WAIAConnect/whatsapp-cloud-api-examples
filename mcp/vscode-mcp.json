@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "waia-connect": {
+      "type": "http",
+      "url": "https://api.waiaconnect.com/mcp/admin"
+    }
+  }
+}
