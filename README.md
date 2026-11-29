@@ -1,5 +1,7 @@
 # WhatsApp Cloud API examples — WAIA Connect
 
+[![mcptry](https://mcptry.com/badge/com.waiaconnect/connect)](https://mcptry.com/servers/com.waiaconnect/connect)
+
 **WAIA Connect is a REST API on top of Meta's official WhatsApp Business Platform (Cloud API + Coexistence): one API key to send and receive WhatsApp messages, manage templates and get signed webhooks, from a Meta Tech Provider.** This repo has small, working examples for developers.
 
 With **Coexistence** the number keeps working in the WhatsApp Business app on the phone while your software uses the API, and what the team types on the phone reaches your webhook as `message.echo`.
