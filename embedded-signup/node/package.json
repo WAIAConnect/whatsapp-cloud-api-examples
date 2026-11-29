@@ -1,0 +1,11 @@
+{
+  "name": "waia-connect-embedded-signup-example",
+  "private": true,
+  "description": "WAIA Connect hosted onboarding (embedded signup): create the link, popup + postMessage, webhook",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

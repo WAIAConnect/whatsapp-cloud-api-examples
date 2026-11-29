@@ -1,0 +1,72 @@
+<!doctype html>
+<!--
+  Minimal "Connect WhatsApp" page for WAIA Connect hosted onboarding (popup + postMessage).
+  Docs: https://waiaconnect.com/en/docs/hosted-onboarding
+
+  1. Your backend creates the link with POST /v1/onboarding-links and returnOrigin = THIS page's
+     exact https origin (see ../node/server.js → POST /api/onboarding-link).
+  2. This page opens the link as a top-level popup (never inside an iframe: Meta's window breaks there).
+  3. The hosted page posts { type: "waia_connect_onboarding", status } to this origin,
+     status = "success" | "cancelled" | "error".
+  ⚠ The postMessage is lost if the customer closes the window. Confirm on your SERVER with the
+    connection.created webhook (it carries your externalId).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connect WhatsApp</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 32rem; margin: 3rem auto; padding: 0 1rem; }
+    button { font-size: 1rem; padding: .75rem 1.25rem; border-radius: .5rem; border: 0; background: #128c4a; color: #fff; cursor: pointer; }
+    #status { margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Connect your WhatsApp</h1>
+  <p>Opens Meta's official window. At the end, wait for it to close by itself.</p>
+  <button id="connect" type="button">Connect WhatsApp</button>
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <script>
+    // The snippet from https://waiaconnect.com/en/docs/hosted-onboarding, as published.
+    // `url` is what your backend got from POST /v1/onboarding-links (with returnOrigin set
+    // to THIS page's origin). Redirect flow instead? Just: window.location = url.
+    function openWaiaOnboarding(url, { onSuccess, onCancelled, onError } = {}) {
+      const expectedOrigin = new URL(url).origin; // our domain — trust ONLY messages from it
+      const popup = window.open(url, "waia_connect", "width=600,height=760");
+      if (!popup) { onError && onError({ reason: "popup_blocked" }); return; } // fall back to redirect
+
+      function onMessage(e) {
+        if (e.origin !== expectedOrigin) return;              // ignore anything not from us
+        const d = e.data || {};
+        if (d.type !== "waia_connect_onboarding") return;
+        window.removeEventListener("message", onMessage);
+        if (d.status === "success")        onSuccess && onSuccess();      // number connected
+        else if (d.status === "cancelled") onCancelled && onCancelled();  // customer closed it — let them retry
+        else                                onError && onError(d);         // d.status === "error"
+      }
+      window.addEventListener("message", onMessage);
+    }
+
+    const statusEl = document.getElementById("status");
+    const show = t => { statusEl.textContent = t; };
+
+    document.getElementById("connect").addEventListener("click", () => {
+      // Open the popup on the tap itself (browsers block popups opened later), then load the link.
+      const placeholder = window.open("about:blank", "waia_connect", "width=600,height=760");
+      fetch("/api/onboarding-link", { method: "POST" })
+        .then(r => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)))
+        .then(({ url }) => {
+          if (!placeholder) { window.location = url; return; } // popup blocked → redirect flow
+          openWaiaOnboarding(url, {
+            onSuccess: () => show("Connected. We'll confirm it in a moment."), // the webhook is the source of truth
+            onCancelled: () => show("Window closed. You can try again with the same button."),
+            onError: d => show("It didn't finish (" + (d.reason || d.status) + "). Try again.")
+          });
+        })
+        .catch(e => { if (placeholder) placeholder.close(); show("Could not create the link: " + e.message); });
+    });
+  </script>
+</body>
+</html>
