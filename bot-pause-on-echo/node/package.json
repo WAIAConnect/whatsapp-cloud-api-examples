@@ -1,0 +1,11 @@
+{
+  "name": "waia-connect-bot-pause-on-echo",
+  "private": true,
+  "description": "Pause a WhatsApp bot for N minutes when a human replies from the phone (WAIA Connect message.echo, Coexistence)",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

@@ -11,6 +11,7 @@ Importable n8n workflows, the same ones published on [waiaconnect.com](https://w
 | `waia-connect-send-template.json` | Send an approved template (`POST /v1/messages`). |
 | `waia-connect-send-template-media.json` | Send a template with a file in the header (by link). |
 | `template-official/` | The customer-service flow prepared for the official n8n template gallery (English-only notes, no disabled nodes, no pinData) + `SUBMISSION.md`. |
+| [`../bot-pause-on-echo/n8n/`](../bot-pause-on-echo/n8n/) | Only the pause: the bot goes quiet in a chat for N minutes when a human replies from the phone (`message.echo`). |
 | `waia-connect-ai-assistant.json` | Technical example: wire an LLM to the API (your own AI key). |
 
 **Import:** n8n → *Workflows → ⋮ → Import from File*. Each workflow has a sticky note with its steps.

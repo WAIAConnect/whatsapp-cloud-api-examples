@@ -1,0 +1,895 @@
+{
+  "name": "WAIA Connect — pause the WhatsApp bot when a human replies (message.echo)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Pause the bot when a human replies from the phone\n\nWith **Coexistence**, a message the business sends from the WhatsApp Business app reaches this webhook as **`message.echo`** (`origin: \"device\"`, `message.to` = the customer).\n\n- `message.echo` → **Owner replied from phone** stores `silencedUntil = now + ownerReplySilenceMinutes` for that customer (each new reply extends it).\n- `message.received` → dedupe on the wamid → **Silenced?**: if `silencedUntil` is in the future, the bot stays quiet; otherwise **Your bot** answers and **Send via Connect** sends it with `Idempotency-Key: reply-<wamid>`.\n\n**Setup:** 1) press ▶ on *Run once: create tables*; 2) credential **Connect webhook token** (Header Auth, `X-Connect-Token` = your `wct_…`); 3) credential **Connect API key** (Header Auth, `Authorization` = `Bearer YOUR_API_KEY`); 4) paste your `whsec_…` in **Config** (signature + 5-minute anti-replay); 5) replace **Your bot** with your logic; 6) activate, copy the *Production URL* of *Connect webhook* and in WAIA Connect → **Webhooks → Add endpoint** paste it, choose `message.received` and `message.echo`, generate the static token and press **Test**.\n\nTo give a chat back to the bot early, clear that customer's `silencedUntil` in the `connect_bot_contacts` table.\n\nGuide: https://waiaconnect.com/en/guides/pause-n8n-whatsapp-bot-when-human-replies",
+        "height": 560,
+        "width": 520
+      },
+      "name": "Start here",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "id": "echo-01",
+      "position": [
+        -1000,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "waia-connect-bot-pause-on-echo",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {
+          "rawBody": true
+        }
+      },
+      "id": "echo-02",
+      "name": "Connect webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -420,
+        200
+      ],
+      "notes": "Receives every WAIA Connect event. POST (n8n creates webhooks as GET by default; Connect delivers POST). Header Auth with the «Connect webhook token» credential (X-Connect-Token = your wct_…): n8n answers 403 to anything without it, before running anything. «Raw Body» on, to verify the signature over the exact bytes.",
+      "webhookId": "waia-connect-bot-pause-on-echo",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Connect webhook token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Keep the exact bytes Connect signed. The signature is over `${timestamp}.${rawBody}`:\n// re-serialising the parsed JSON could change it.\nconst item = $input.first();\nlet rawBody = '';\ntry {\n  rawBody = (await this.helpers.getBinaryDataBuffer(0, 'data')).toString('utf8');\n} catch (e) {\n  rawBody = JSON.stringify(item.json.body); // fallback: Connect's own JSON.stringify round-trips\n}\nreturn [{ json: { ...item.json, rawBody } }];"
+      },
+      "id": "echo-03",
+      "name": "Read raw body",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -200,
+        200
+      ],
+      "notes": "Takes the raw body (the bytes Connect signed). Without it the signature can't be checked: re-serialising the JSON may change a byte."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c04",
+              "name": "ownerReplySilenceMinutes",
+              "type": "number",
+              "value": 120
+            },
+            {
+              "id": "c21",
+              "name": "signingSecret",
+              "type": "string",
+              "value": "whsec_PASTE_YOURS"
+            },
+            {
+              "id": "c22",
+              "name": "apiBase",
+              "type": "string",
+              "value": "https://api.waiaconnect.com"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "echo-04",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        20,
+        200
+      ],
+      "notes": "ownerReplySilenceMinutes: how long the bot stays quiet in a chat after a human replies from the phone (120 by default). signingSecret: your whsec_… (leave the placeholder to rely only on the header token). apiBase: https://api.waiaconnect.com."
+    },
+    {
+      "parameters": {
+        "action": "hmac",
+        "type": "SHA256",
+        "value": "={{ $json.headers['x-connect-timestamp'] }}.{{ $json.rawBody }}",
+        "dataPropertyName": "expectedSignature",
+        "secret": "={{ $json.signingSecret }}",
+        "encoding": "hex"
+      },
+      "id": "echo-05",
+      "name": "HMAC of the body",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        240,
+        200
+      ],
+      "notes": "Computes HMAC-SHA256 of «timestamp.body» with your signingSecret — exactly what Connect signs (X-Connect-Signature-256). It uses the Crypto node, not require('crypto'): on a self-hosted n8n the Code node can't import crypto by default."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Compare in constant time + reject anything older than 5 minutes (anti-replay).\nconst j = $input.first().json;\nconst secret = String(j.signingSecret || '');\nif (!secret || secret === 'whsec_PASTE_YOURS') {\n  // Not configured: only the header token (Header Auth) protects the door.\n  return [{ json: { ...j, signatureOk: true, signatureCheck: 'skipped (no signingSecret)' } }];\n}\nconst got = String(j.headers['x-connect-signature-256'] || '');\nconst want = 'sha256=' + j.expectedSignature;\nlet diff = got.length ^ want.length;\nfor (let i = 0; i < Math.max(got.length, want.length); i++) {\n  diff |= (got.charCodeAt(i) || 0) ^ (want.charCodeAt(i) || 0);\n}\nconst ts = Number(j.headers['x-connect-timestamp']);\nconst fresh = Number.isFinite(ts) && Math.abs(Date.now() / 1000 - ts) <= 300;\nreturn [{ json: { ...j, signatureOk: diff === 0 && fresh, signatureCheck: diff !== 0 ? 'bad signature' : fresh ? 'ok' : 'timestamp older than 5 min' } }];"
+      },
+      "id": "echo-06",
+      "name": "Check signature",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        200
+      ],
+      "notes": "Compares Connect's signature with the computed one in constant time, and rejects deliveries older than 5 minutes (anti-replay: the timestamp is INSIDE what's signed). With no signingSecret set, it lets it through (n8n already checked the header token)."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "sig",
+              "leftValue": "={{ $json.signatureOk }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "echo-07",
+      "name": "Signature OK?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        680,
+        200
+      ],
+      "notes": "Valid signature → go on. Invalid → 401 and nothing else."
+    },
+    {
+      "parameters": {
+        "respondWith": "noData",
+        "options": {
+          "responseCode": 401
+        }
+      },
+      "id": "echo-08",
+      "name": "Reject (401)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        900,
+        380
+      ],
+      "notes": "Answers 401 to a delivery with a bad or stale signature. Connect counts it as a failure and retries; if the signature keeps failing (wrong secret), after 20 failures in a row it pauses the endpoint and emails you."
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "ok",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "echo-09",
+      "name": "Accept (200)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        900,
+        200
+      ],
+      "notes": "Answers 200 right away, BEFORE the bot. If the bot took long, Connect would retry the same event; answering first avoids it, and if one arrives anyway, «Seen before?» stops it."
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.type }}",
+                    "rightValue": "message.received",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "message.received"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.type }}",
+                    "rightValue": "message.echo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "message.echo"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "other (message.status, webhook.test, …)"
+        }
+      },
+      "id": "echo-10",
+      "name": "Event type",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1120,
+        200
+      ],
+      "notes": "message.received → the bot (if not silenced). message.echo → silence that chat. Everything else is ignored (we already answered 200)."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Connect's envelope: body.data.message is Meta's message as-is, body.data.contacts its contacts.\n// El sobre de Connect: body.data.message es el mensaje de Meta tal cual.\nconst b = $input.first().json.body;\nconst m = (b.data && b.data.message) || {};\nconst contact = (b.data && b.data.contacts && b.data.contacts[0]) || {};\nlet text = '';\nif (m.type === 'text') text = (m.text && m.text.body) || '';\nelse if (m.type === 'button') text = (m.button && m.button.text) || '';\nelse if (m.type === 'interactive') {\n  const i = m.interactive || {};\n  text = (i.button_reply && i.button_reply.title) || (i.list_reply && i.list_reply.title) || '';\n}\nreturn [{ json: {\n  eventId: b.id,\n  wamid: m.id || b.id,\n  dedupeKey: 'in:' + (m.id || b.id),\n  connectionId: b.connection && b.connection.id,\n  phone: String(m.from || '').replace(/\\D/g, ''),\n  name: (contact.profile && contact.profile.name) || '',\n  kind: m.type || 'unknown',\n  text: String(text).trim(),\n} }];"
+      },
+      "id": "echo-11",
+      "name": "Normalize message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1360,
+        20
+      ],
+      "notes": "Pulls what matters out of Connect's envelope: who wrote (from), the message type, the text (also from buttons and lists), the WhatsApp id (wamid) and the connection (conn_…) to reply through."
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "rowNotExists",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "connect_bot_seen"
+        },
+        "matchType": "anyCondition",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "key",
+              "condition": "eq",
+              "keyValue": "={{ $json.dedupeKey }}"
+            }
+          ]
+        }
+      },
+      "id": "echo-12",
+      "name": "Seen before?",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        1580,
+        20
+      ],
+      "notes": "Lets through ONLY what wasn't processed before, keyed by the WhatsApp message id (wamid). Connect retries when it doesn't get a 2xx (the same event, with the same id), and a Meta re-delivery isn't sent as a new event; if it ever goes out again, it carries the SAME event id. The key is the wamid because it covers every case, even a resend without an event id."
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "connect_bot_seen"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "key": "={{ $json.dedupeKey }}",
+            "at": "={{ Date.now() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "key",
+              "displayName": "key",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "at",
+              "displayName": "at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "echo-13",
+      "name": "Mark as seen",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        1800,
+        20
+      ],
+      "notes": "Records the wamid as processed. Even if two executions race, the reply can't go out twice: the send carries an Idempotency-Key tied to the wamid, and Connect returns the same message instead of sending another."
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "connect_bot_contacts"
+        },
+        "matchType": "anyCondition",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "phone",
+              "condition": "eq",
+              "keyValue": "={{ $('Normalize message').first().json.phone }}"
+            }
+          ]
+        },
+        "returnAll": false,
+        "limit": 1
+      },
+      "id": "echo-14",
+      "name": "Contact state",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        2020,
+        20
+      ],
+      "notes": "Reads this customer's row (by phone): silencedUntil and silenceReason. No row = never silenced.",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Before the bot answers a message.received: is a human handling this chat?\nconst msg = $('Normalize message').first().json;\nconst c = $input.first().json || {};          // the row of THIS customer (by phone), or {}\nif (Number(c.silencedUntil || 0) > Date.now()) {\n  return [];                                   // a human is handling it: the bot stays quiet\n}\nreturn [{ json: msg }];"
+      },
+      "name": "Silenced?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "notes": "Returns nothing while silencedUntil is in the future, so nothing after it runs.",
+      "id": "echo-15",
+      "position": [
+        2240,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1",
+              "name": "connectionId",
+              "type": "string",
+              "value": "={{ $json.connectionId }}"
+            },
+            {
+              "id": "b2",
+              "name": "to",
+              "type": "string",
+              "value": "={{ $json.phone }}"
+            },
+            {
+              "id": "b3",
+              "name": "text",
+              "type": "string",
+              "value": "=Thanks, we got your message: \"{{ $json.text }}\". A person will follow up if needed."
+            },
+            {
+              "id": "b4",
+              "name": "idempotencyKey",
+              "type": "string",
+              "value": "=reply-{{ $json.wamid }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Your bot (replace)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "notes": "Replace with your bot or AI agent. Keep the four fields: connectionId, to, text and idempotencyKey (reply-<wamid>: a retry returns the same message instead of sending another).",
+      "id": "echo-16",
+      "position": [
+        2460,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.apiBase }}/v1/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.idempotencyKey }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ connectionId: $json.connectionId, to: $json.to, type: 'text', text: { body: $json.text } }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 15000
+        }
+      },
+      "id": "echo-17",
+      "name": "Send via Connect",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2680,
+        20
+      ],
+      "notes": "The ONLY node that sends messages: POST /v1/messages with the «Connect API key» credential (Header Auth: Authorization = Bearer YOUR_API_KEY). The Idempotency-Key is tied to the customer's message (reply-<wamid>): a retry returns the same message instead of sending another. 202 = accepted, not yet delivered.",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Connect API key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// message.echo = a message sent FROM THE PHONE (Coexistence). message.to is the customer;\n// message.from is your business number.\nconst cfg = $('Config').first().json;          // ownerReplySilenceMinutes: 120 by default\nconst m = ($input.first().json.body.data || {}).message || {};\nreturn [{ json: {\n  phone: String(m.to || '').replace(/\\D/g, ''),\n  silencedUntil: Date.now() + Number(cfg.ownerReplySilenceMinutes) * 60e3,\n} }];"
+      },
+      "id": "echo-18",
+      "name": "Owner replied from phone",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1360,
+        220
+      ],
+      "notes": "With Coexistence, when someone replies from the WhatsApp Business app, Connect sends message.echo (origin \"device\", message.to = the customer). The bot goes quiet in THAT conversation for ownerReplySilenceMinutes."
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "connect_bot_contacts"
+        },
+        "matchType": "anyCondition",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "phone",
+              "condition": "eq",
+              "keyValue": "={{ $json.phone }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone": "={{ $json.phone }}",
+            "silencedUntil": "={{ $json.silencedUntil }}",
+            "silenceReason": "owner replied"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "silencedUntil",
+              "displayName": "silencedUntil",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "silenceReason",
+              "displayName": "silenceReason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "echo-19",
+      "name": "Silence: owner replied",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        1580,
+        220
+      ],
+      "notes": "Upserts silencedUntil for that customer. Each new reply from the phone extends it."
+    },
+    {
+      "parameters": {},
+      "id": "echo-20",
+      "name": "Other events: nothing to do",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1360,
+        420
+      ],
+      "notes": "webhook.test (the panel's Test button) and account events land here and are ignored. We already answered 200: Test goes green."
+    },
+    {
+      "parameters": {},
+      "id": "echo-21",
+      "name": "Run once: create tables",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -420,
+        700
+      ],
+      "notes": "Press ▶ here ONCE, before activating. Creates the 2 Data tables this workflow uses (connect_bot_seen, connect_bot_contacts). If they exist, it does nothing."
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "connect_bot_seen",
+        "columns": {
+          "column": [
+            {
+              "name": "key",
+              "type": "string"
+            },
+            {
+              "name": "at",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "echo-22",
+      "name": "Table: seen",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        700
+      ],
+      "notes": "connect_bot_seen: the wamids already processed (so nothing is answered twice). You can clear it now and then: the last few days are enough.",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "connect_bot_contacts",
+        "columns": {
+          "column": [
+            {
+              "name": "phone",
+              "type": "string"
+            },
+            {
+              "name": "silencedUntil",
+              "type": "number"
+            },
+            {
+              "name": "silenceReason",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "id": "echo-23",
+      "name": "Table: contacts",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        20,
+        700
+      ],
+      "notes": "connect_bot_contacts: one row per customer — silencedUntil and silenceReason. To give the chat back to the bot early, clear its silencedUntil.",
+      "executeOnce": true
+    }
+  ],
+  "connections": {
+    "Connect webhook": {
+      "main": [
+        [
+          {
+            "node": "Read raw body",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read raw body": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "HMAC of the body",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HMAC of the body": {
+      "main": [
+        [
+          {
+            "node": "Check signature",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check signature": {
+      "main": [
+        [
+          {
+            "node": "Signature OK?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Signature OK?": {
+      "main": [
+        [
+          {
+            "node": "Accept (200)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reject (401)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Accept (200)": {
+      "main": [
+        [
+          {
+            "node": "Event type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Event type": {
+      "main": [
+        [
+          {
+            "node": "Normalize message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Owner replied from phone",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Other events: nothing to do",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize message": {
+      "main": [
+        [
+          {
+            "node": "Seen before?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Seen before?": {
+      "main": [
+        [
+          {
+            "node": "Mark as seen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark as seen": {
+      "main": [
+        [
+          {
+            "node": "Contact state",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contact state": {
+      "main": [
+        [
+          {
+            "node": "Silenced?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Silenced?": {
+      "main": [
+        [
+          {
+            "node": "Your bot (replace)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Your bot (replace)": {
+      "main": [
+        [
+          {
+            "node": "Send via Connect",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Owner replied from phone": {
+      "main": [
+        [
+          {
+            "node": "Silence: owner replied",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run once: create tables": {
+      "main": [
+        [
+          {
+            "node": "Table: seen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Table: seen": {
+      "main": [
+        [
+          {
+            "node": "Table: contacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
