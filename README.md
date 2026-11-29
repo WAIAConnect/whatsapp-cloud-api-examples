@@ -15,6 +15,8 @@ With **Coexistence** the number keeps working in the WhatsApp Business app on th
 | [`receive-webhook/`](receive-webhook/) | Node.js (Express) · Python (FastAPI) | [Receive the webhook](https://waiaconnect.com/en/docs/receive-webhook) |
 | [`supabase-edge-function/`](supabase-edge-function/) | TypeScript (Deno) + SQL | [Supabase guide](https://waiaconnect.com/en/guides/supabase-edge-function-whatsapp-webhook) |
 | [`n8n/`](n8n/) | n8n workflow JSON | [WhatsApp in n8n](https://waiaconnect.com/en/guides/whatsapp-in-n8n) |
+| [`embedded-signup/`](embedded-signup/) | curl · Node.js · HTML (popup + `postMessage`) | [Hosted onboarding](https://waiaconnect.com/en/docs/hosted-onboarding) |
+| [`bot-pause-on-echo/`](bot-pause-on-echo/) | Node.js · n8n workflow JSON | [Pause the bot when a human replies](https://waiaconnect.com/en/guides/pause-n8n-whatsapp-bot-when-human-replies) |
 | [`mcp/`](mcp/) | MCP config (Claude, ChatGPT, Cursor, VS Code) | [MCP](https://waiaconnect.com/en/docs/mcp) |
 | [`coexistence/`](coexistence/) | — (explainer) | [WhatsApp Coexistence](https://waiaconnect.com/en/whatsapp-coexistence) |
 
@@ -56,6 +58,8 @@ Con **Coexistence** el número sigue funcionando en la app WhatsApp Business del
 | `receive-webhook/` | Receptores mínimos (Express, FastAPI): `message.received`, `message.status`, `message.echo` | [Documentación](https://waiaconnect.com/docs/) |
 | `supabase-edge-function/` | El webhook en una Edge Function de Supabase | [Guía de Supabase](https://waiaconnect.com/guias/supabase-edge-function-webhook-whatsapp) |
 | `n8n/` | Flujos de n8n para importar | [Integraciones](https://waiaconnect.com/integraciones) |
+| `embedded-signup/` | Alta de marca blanca para clientes de una agencia o SaaS: el enlace por API, el popup con `postMessage` y el resultado por webhook (curl, Node, HTML) | [Onboarding hospedado](https://waiaconnect.com/docs/onboarding-hospedado) |
+| `bot-pause-on-echo/` | Pausar el bot N minutos cuando alguien responde desde el celular (`message.echo`), en Node y en n8n | [Pausar el bot cuando responde un humano](https://waiaconnect.com/guias/pausar-bot-n8n-cuando-responde-un-humano) |
 | `mcp/` | El MCP de WAIA Connect en Claude, ChatGPT, Cursor y VS Code | [MCP](https://waiaconnect.com/docs/mcp) |
 | `coexistence/` | Qué es Coexistence, qué llega como `echo`, países y límites | [Coexistence](https://waiaconnect.com/whatsapp-coexistence) |
 

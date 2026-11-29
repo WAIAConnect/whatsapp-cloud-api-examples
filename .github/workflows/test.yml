@@ -18,13 +18,17 @@ jobs:
           node-version: "20"
       - name: Signature tests (node:crypto + Web Crypto)
         run: node --test verify-webhook-signature/node/ verify-webhook-signature/cloudflare-workers/
+      - name: Embedded signup + bot pause on echo tests
+        run: node --test embedded-signup/node/ bot-pause-on-echo/node/
       - name: Syntax check
         run: |
           node --check receive-webhook/node-express/server.js
           node --check send-message/node/send.mjs
           node --check verify-webhook-signature/cloudflare-workers/worker.js
-          for f in n8n/*.json n8n/template-official/*.json mcp/*.json verify-webhook-signature/test-vector.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || exit 1; done
+          for f in embedded-signup/node/*.js embedded-signup/node/*.mjs bot-pause-on-echo/node/*.js; do node --check "$f" || exit 1; done
+          for f in n8n/*.json n8n/template-official/*.json bot-pause-on-echo/n8n/*.json embedded-signup/node/package.json bot-pause-on-echo/node/package.json mcp/*.json verify-webhook-signature/test-vector.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || exit 1; done
           bash -n send-message/curl/send.sh
+          bash -n embedded-signup/curl/create-link.sh
 
   python:
     runs-on: ubuntu-latest
