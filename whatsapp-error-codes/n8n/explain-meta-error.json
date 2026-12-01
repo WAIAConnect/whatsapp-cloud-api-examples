@@ -1,0 +1,96 @@
+{
+  "name": "WhatsApp error code → explanation (WAIA Connect)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp-status",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Webhook (message.status)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "a1b2c3d4-0001-4000-8000-0000000000aa"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.body.data.status }}",
+              "rightValue": "failed",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000002",
+      "name": "Only failed",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Explain a WhatsApp / Meta error code (dataset: CC BY 4.0, WAIA Connect — waiaconnect.com).\n// Input: items with errors[].code (WAIA Connect message.status) or a field \"code\". No credentials.\nconst lang = \"en\"; // en | es | pt | it\nconst data = await this.helpers.httpRequest({ method: \"GET\", url: \"https://waiaconnect.com/data/whatsapp-error-codes.json\", json: true });\nconst byCode = new Map(data.codes.map(c => [c.code, c]));\nreturn $input.all().map(item => {\n  const j = item.json.body || item.json;\n  const d = j.data || j;\n  const raw = (d.errors && d.errors[0] && d.errors[0].code) ?? d.code;\n  const code = raw == null ? null : (String(raw).match(/\\d{1,8}/) || [null])[0];\n  const row = code ? byCode.get(code) : null;\n  if (!row) return { json: { ...item.json, metaError: { code, known: false, retry: false } } };\n  return { json: { ...item.json, metaError: {\n    code, known: true,\n    title: row.title[lang], explanation: row.explanation[lang], action: row.action[lang],\n    retry: row.retryable, retryAfterSeconds: row.retryAfterSeconds, docs: row.url[lang]\n  } } };\n});"
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000003",
+      "name": "Explain error code",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        -20
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook (message.status)": {
+      "main": [
+        [
+          {
+            "node": "Only failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only failed": {
+      "main": [
+        [
+          {
+            "node": "Explain error code",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

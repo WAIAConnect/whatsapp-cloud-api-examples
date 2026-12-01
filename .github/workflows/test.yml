@@ -20,13 +20,15 @@ jobs:
         run: node --test verify-webhook-signature/node/ verify-webhook-signature/cloudflare-workers/
       - name: Embedded signup + bot pause on echo tests
         run: node --test embedded-signup/node/ bot-pause-on-echo/node/
+      - name: WhatsApp error codes (explain.js + webhook example)
+        run: node --test whatsapp-error-codes/
       - name: Syntax check
         run: |
           node --check receive-webhook/node-express/server.js
           node --check send-message/node/send.mjs
           node --check verify-webhook-signature/cloudflare-workers/worker.js
-          for f in embedded-signup/node/*.js embedded-signup/node/*.mjs bot-pause-on-echo/node/*.js; do node --check "$f" || exit 1; done
-          for f in n8n/*.json n8n/template-official/*.json bot-pause-on-echo/n8n/*.json embedded-signup/node/package.json bot-pause-on-echo/node/package.json mcp/*.json verify-webhook-signature/test-vector.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || exit 1; done
+          for f in embedded-signup/node/*.js embedded-signup/node/*.mjs bot-pause-on-echo/node/*.js whatsapp-error-codes/*.js whatsapp-error-codes/examples/*.js; do node --check "$f" || exit 1; done
+          for f in n8n/*.json n8n/template-official/*.json bot-pause-on-echo/n8n/*.json embedded-signup/node/package.json bot-pause-on-echo/node/package.json mcp/*.json verify-webhook-signature/test-vector.json whatsapp-error-codes/n8n/*.json whatsapp-error-codes/whatsapp-error-codes.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || exit 1; done
           bash -n send-message/curl/send.sh
           bash -n embedded-signup/curl/create-link.sh
 
@@ -39,10 +41,12 @@ jobs:
           python-version: "3.12"
       - name: Signature tests
         run: python -m unittest discover -s verify-webhook-signature/python -v
+      - name: WhatsApp error codes (explain.py)
+        run: python -m unittest discover -s whatsapp-error-codes -v
       - name: Lint
         run: |
           pip install pyflakes
-          python -m pyflakes verify-webhook-signature/python receive-webhook/python-fastapi send-message/python
+          python -m pyflakes verify-webhook-signature/python receive-webhook/python-fastapi send-message/python whatsapp-error-codes
 
   php:
     runs-on: ubuntu-latest

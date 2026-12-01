@@ -20,6 +20,10 @@ With **Coexistence** the number keeps working in the WhatsApp Business app on th
 | [`mcp/`](mcp/) | MCP config (Claude, ChatGPT, Cursor, VS Code) | [MCP](https://waiaconnect.com/en/docs/mcp) |
 | [`coexistence/`](coexistence/) | — (explainer) | [WhatsApp Coexistence](https://waiaconnect.com/en/whatsapp-coexistence) |
 
+## WhatsApp error codes reference
+
+[`whatsapp-error-codes/`](whatsapp-error-codes/) — every WhatsApp / Meta error code in plain language (en, es, pt, it): what it means, what to do, whether to retry. JSON + CSV dataset (CC BY 4.0) and dependency-free helpers for Node and Python. Browse it at [waiaconnect.com/en/errors](https://waiaconnect.com/en/errors/) · [en español](https://waiaconnect.com/errores/).
+
 ## Quick start
 
 Create an API key in the panel (**API keys**), take your number's `conn_…` from `GET /v1/connections`, and send a text:

@@ -1,0 +1,14 @@
+The data files in this folder (whatsapp-error-codes.json and whatsapp-error-codes.csv)
+are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+  https://creativecommons.org/licenses/by/4.0/
+  Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribution: WAIA Connect — waiaconnect.com (https://waiaconnect.com/en/errors/)
+
+Error codes and their families come from Meta's public WhatsApp Business Platform documentation.
+The explanations, actions, retry advice and responsibility fields are written by WAIA Connect.
+"WhatsApp" and "Meta" are trademarks of Meta Platforms, Inc.; this dataset is not affiliated
+with or endorsed by Meta.
+
+The code in this folder (explain.js, explain.py, examples/, n8n/) is MIT-licensed (see ../LICENSE).
