@@ -14,10 +14,11 @@ Every error code Meta documents for the WhatsApp Business Platform (Cloud API, E
 - [`explain.py`](explain.py) — `explain_meta_error(code, lang)` for Python, no dependencies (+ `test_explain.py`)
 - [`examples/message-status-failed.js`](examples/message-status-failed.js) — handle a failed `message.status` webhook: show the explanation and decide whether to retry
 - [`n8n/explain-meta-error.json`](n8n/explain-meta-error.json) — n8n workflow: a Code node that turns the error code into its explanation (no credentials)
+- [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) — checklist for connecting a number with Coexistence, and the most common sign-up codes
 
 ## 25 common codes
 
-The first 18 are the ones we see most on WAIA Connect sends (90 days to 2026-12-01), in order; the rest are sending and template codes developers often hit. Full list (255 codes): https://waiaconnect.com/en/errors/
+The first 18 are the ones we see most on WAIA Connect sends (90 days to 2026-12-01), in order; the rest are sending and template codes developers often hit. Full list (257 codes): https://waiaconnect.com/en/errors/
 
 | Code | Meaning | What to do | Retry? |
 |---|---|---|---|
@@ -65,7 +66,7 @@ node --test whatsapp-error-codes/            # Node tests
 python -m unittest discover -s whatsapp-error-codes   # Python tests
 ```
 
-Each entry has `code`, `family`, `official` (false = not on Meta's pages, observed by us), `scope`, `category`, `retryable`, `retryAfterSeconds`, `responsible`, `title` / `explanation` / `action` / `url` per language (`en`, `es`, `pt`, `it`), `sourceUrls` and `verifiedOn`.
+Each entry has `code`, `family`, `official` (false = not on Meta's pages, observed by us), `scope`, `category`, `retryable`, `retryAfterSeconds`, `responsible`, `title` / `explanation` / `action` / `url` per language (`en`, `es`, `pt`, `it`), `sourceUrls`, `verifiedOn` and `origen` (`oficial` = on Meta's pages, `observado` = observed by us; added at the end of each entry and as the last CSV column, existing fields unchanged).
 
 The same files are served at https://waiaconnect.com/data/whatsapp-error-codes.json · https://waiaconnect.com/data/whatsapp-error-codes.csv
 

@@ -20,6 +20,15 @@ test("131047 (24-hour window) in English and Spanish", () => {
   assert.notEqual(es.title, en.title);
 });
 
+test("origen: additive, oficial | observado, consistent with official", () => {
+  for (const c of data.codes) {
+    assert.ok(c.origen === "oficial" || c.origen === "observado", c.code);
+    assert.equal(c.origen === "oficial", c.official, c.code);
+  }
+  assert.equal(explainMetaError(3441067).origen, "observado");
+  assert.equal(explainMetaError(131047).origen, "oficial");
+});
+
 test("unknown language falls back to English; unknown code is null", () => {
   assert.equal(explainMetaError(131047, "xx").title, explainMetaError(131047, "en").title);
   assert.equal(explainMetaError(99999999), null);

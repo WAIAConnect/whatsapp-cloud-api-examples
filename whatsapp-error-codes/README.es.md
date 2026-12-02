@@ -14,10 +14,11 @@ Todos los códigos de error que Meta documenta para la plataforma de WhatsApp Bu
 - [`explain.py`](explain.py) — `explain_meta_error(code, lang)` para Python, sin dependencias (+ `test_explain.py`)
 - [`examples/message-status-failed.js`](examples/message-status-failed.js) — manejar un webhook `message.status` fallido: mostrar la explicación y decidir si reintentar
 - [`n8n/explain-meta-error.json`](n8n/explain-meta-error.json) — flujo de n8n: un nodo Code que traduce el código a su explicación (sin credenciales)
+- [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md) — checklist para conectar un número con Coexistence y los códigos más comunes del alta (en inglés)
 
 ## 25 códigos comunes
 
-Los primeros 18 son los que más vemos en los envíos de WAIA Connect (90 días al 2026-12-01), en orden; el resto, códigos de envío y plantillas que aparecen seguido. Lista completa (255 códigos): https://waiaconnect.com/errores/
+Los primeros 18 son los que más vemos en los envíos de WAIA Connect (90 días al 2026-12-01), en orden; el resto, códigos de envío y plantillas que aparecen seguido. Lista completa (257 códigos): https://waiaconnect.com/errores/
 
 | Código | Qué significa | Qué hacer | ¿Reintentar? |
 |---|---|---|---|
@@ -65,7 +66,7 @@ node --test whatsapp-error-codes/            # Node tests
 python -m unittest discover -s whatsapp-error-codes   # Python tests
 ```
 
-Cada entrada tiene `code`, `family`, `official` (false = no está en las páginas de Meta, lo observamos nosotros), `scope`, `category`, `retryable`, `retryAfterSeconds`, `responsible`, `title` / `explanation` / `action` / `url` por idioma (`en`, `es`, `pt`, `it`), `sourceUrls` y `verifiedOn`.
+Cada entrada tiene `code`, `family`, `official` (false = no está en las páginas de Meta, lo observamos nosotros), `scope`, `category`, `retryable`, `retryAfterSeconds`, `responsible`, `title` / `explanation` / `action` / `url` por idioma (`en`, `es`, `pt`, `it`), `sourceUrls`, `verifiedOn` y `origen` (`oficial` = en las páginas de Meta, `observado` = lo vimos nosotros; va al final de cada entrada y como última columna del CSV, sin cambiar los campos de antes).
 
 Los mismos archivos se sirven en https://waiaconnect.com/data/whatsapp-error-codes.json · https://waiaconnect.com/data/whatsapp-error-codes.csv
 

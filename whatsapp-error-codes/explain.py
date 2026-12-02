@@ -51,6 +51,7 @@ def explain_meta_error(code, lang="en"):
         "url": row["url"][lang],
         "source_urls": row["sourceUrls"],
         "verified_on": row["verifiedOn"],
+        "origen": row.get("origen"),
     }
 
 

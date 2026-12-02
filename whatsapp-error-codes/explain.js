@@ -24,7 +24,7 @@ function normalizeCode(code) {
 /**
  * @param {string|number} code  Meta's error code (errors[].code in a webhook or in a Graph API error)
  * @param {"en"|"es"|"pt"|"it"} [lang="en"]
- * @returns {null | {code, title, explanation, action, retryable, retryAfterSeconds, category, responsible, scope, official, url, sourceUrls, verifiedOn}}
+ * @returns {null | {code, title, explanation, action, retryable, retryAfterSeconds, category, responsible, scope, official, url, sourceUrls, verifiedOn, origen}}
  *          null = the code is not in the dataset (neither on Meta's pages nor observed by us).
  */
 function explainMetaError(code, lang = "en") {
@@ -46,7 +46,8 @@ function explainMetaError(code, lang = "en") {
     official: row.official,
     url: row.url[l],
     sourceUrls: row.sourceUrls,
-    verifiedOn: row.verifiedOn
+    verifiedOn: row.verifiedOn,
+    origen: row.origen
   };
 }
 

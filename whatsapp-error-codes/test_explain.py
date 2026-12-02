@@ -23,6 +23,10 @@ class ExplainTest(unittest.TestCase):
         self.assertEqual(explain_meta_error(131047, "xx")["title"], explain_meta_error(131047)["title"])
         self.assertEqual(retry_decision(99999999), (False, None))
 
+    def test_origen(self):
+        self.assertEqual(explain_meta_error(3441067)["origen"], "observado")
+        self.assertEqual(explain_meta_error(131047)["origen"], "oficial")
+
     def test_helpers(self):
         self.assertEqual(normalize_code("(#131047) Re-engagement message"), "131047")
         self.assertTrue(retry_decision(130429)[0])

@@ -11,7 +11,11 @@
   "embedded-signup": "https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/errors",
   "health-status": "https://developers.facebook.com/documentation/business-messaging/whatsapp/support/health-status"
  },
- "count": 255,
+ "origenValues": {
+  "oficial": "listed on Meta's official pages",
+  "observado": "not on Meta's official pages; observed by WAIA Connect"
+ },
+ "count": 257,
  "codes": [
   {
    "code": "2388386",
@@ -48,7 +52,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2388386",
     "it": "https://waiaconnect.com/it/errori/2388386"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "observado"
   },
   {
    "code": "2494064",
@@ -85,7 +90,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2494064",
     "it": "https://waiaconnect.com/it/errori/2494064"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "observado"
   },
   {
    "code": "3441034",
@@ -122,7 +128,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441034",
     "it": "https://waiaconnect.com/it/errori/3441034"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "observado"
   },
   {
    "code": "3441045",
@@ -163,7 +170,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441045",
     "it": "https://waiaconnect.com/it/errori/3441045"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441056",
@@ -204,7 +212,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441056",
     "it": "https://waiaconnect.com/it/errori/3441056"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441060",
@@ -245,7 +254,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441060",
     "it": "https://waiaconnect.com/it/errori/3441060"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441061",
@@ -286,7 +296,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441061",
     "it": "https://waiaconnect.com/it/errori/3441061"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441106",
@@ -327,7 +338,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441106",
     "it": "https://waiaconnect.com/it/errori/3441106"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441073",
@@ -364,7 +376,46 @@
     "pt": "https://waiaconnect.com/pt/erros/3441073",
     "it": "https://waiaconnect.com/it/errori/3441073"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "observado"
+  },
+  {
+   "code": "3441067",
+   "family": "Observed during Embedded Signup (not on Meta's pages)",
+   "sources": [],
+   "sourceUrls": [],
+   "official": false,
+   "scope": "signup",
+   "category": "account",
+   "retryable": false,
+   "retryAfterSeconds": null,
+   "responsible": "customer",
+   "title": {
+    "es": "Número en un portafolio que no administra",
+    "en": "Number in a portfolio you don't manage",
+    "pt": "Número em um portfólio que não administra",
+    "it": "Numero in un portafoglio che non gestisci"
+   },
+   "explanation": {
+    "es": "Lo dice la pantalla de Meta (código fuera de su lista oficial): el número ya está en una cuenta de WhatsApp Business de un portafolio que no administra. WAIA Connect no ve cuál es ni puede sacarlo. Depende de Meta y del dueño de ese portafolio: agencia, proveedor anterior, desarrollador, app propia u otro usuario de Facebook.",
+    "en": "Meta's screen says it (code not on its official list): the number is already on a WhatsApp Business account in a business portfolio you don't manage. WAIA Connect can't see which one or remove it. It depends on Meta and that portfolio's owner: agency, previous provider, developer, own app or another Facebook user.",
+    "pt": "Diz a tela da Meta (código fora da sua lista oficial): o número já está em uma conta do WhatsApp Business de um portfólio que você não administra. A WAIA Connect não vê qual é nem pode tirá-lo. Depende da Meta e do dono desse portfólio: agência, provedor anterior, desenvolvedor, app próprio ou outro usuário do Facebook.",
+    "it": "Lo dice la schermata di Meta (codice fuori dal suo elenco ufficiale): il numero è già su un account WhatsApp Business di un portafoglio che non gestisci. WAIA Connect non vede quale sia né può toglierlo. Dipende da Meta e dal proprietario: agenzia, fornitore precedente, sviluppatore, app propria o un altro utente Facebook."
+   },
+   "action": {
+    "es": "No borrar la cuenta de la app WhatsApp Business. Buscarlo en cada portafolio y usuario (Meta Business Suite › Configuración › Cuentas › Cuentas de WhatsApp; WhatsApp Manager › Números de teléfono). Si es admin, quitarlo de esa cuenta (no toca la app); si no, pedir que lo liberen. Si nadie lo tiene: session ID o captura completa del error. Liberado, un solo intento ~10 min después, no seguido.",
+    "en": "Don't delete the WhatsApp Business app account. Look for it in every portfolio and login (Meta Business Suite › Settings › Accounts › WhatsApp accounts; WhatsApp Manager › Phone numbers). If you're an admin, remove it from that account (app untouched); if not, ask them to release it. If nobody has it: session ID or full screenshot of the error. Once released, try once ~10 min later, not in a row.",
+    "pt": "Não excluir a conta do app WhatsApp Business. Procurá-lo em cada portfólio e usuário (Meta Business Suite › Configurações › Contas › Contas do WhatsApp; Gerenciador do WhatsApp › Números de telefone). Se for admin, removê-lo dessa conta (não afeta o app); se não, pedir que o liberem. Se ninguém o tiver: session ID ou captura completa do erro. Liberado, uma só tentativa ~10 min depois, não seguidas.",
+    "it": "Non eliminare l'account dell'app WhatsApp Business. Cercarlo in ogni portafoglio e utente (Meta Business Suite › Impostazioni › Account › Account WhatsApp; WhatsApp Manager › Numeri di telefono). Se sei admin, toglierlo da quell'account (l'app resta); altrimenti chiedere di liberarlo. Se nessuno ce l'ha: session ID o screenshot completo dell'errore. Liberato, un solo tentativo ~10 min dopo, non di seguito."
+   },
+   "url": {
+    "es": "https://waiaconnect.com/errores/3441067",
+    "en": "https://waiaconnect.com/en/errors/3441067",
+    "pt": "https://waiaconnect.com/pt/erros/3441067",
+    "it": "https://waiaconnect.com/it/errori/3441067"
+   },
+   "verifiedOn": "2026-11-30",
+   "origen": "observado"
   },
   {
    "code": "3441038",
@@ -401,7 +452,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441038",
     "it": "https://waiaconnect.com/it/errori/3441038"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "observado"
   },
   {
    "code": "2655093",
@@ -442,7 +494,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655093",
     "it": "https://waiaconnect.com/it/errori/2655093"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2655121",
@@ -483,7 +536,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655121",
     "it": "https://waiaconnect.com/it/errori/2655121"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2655145",
@@ -520,7 +574,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655145",
     "it": "https://waiaconnect.com/it/errori/2655145"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "observado"
   },
   {
    "code": "3441033",
@@ -561,7 +616,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441033",
     "it": "https://waiaconnect.com/it/errori/3441033"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441030",
@@ -602,7 +658,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441030",
     "it": "https://waiaconnect.com/it/errori/3441030"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "4563004",
@@ -639,7 +696,8 @@
     "pt": "https://waiaconnect.com/pt/erros/4563004",
     "it": "https://waiaconnect.com/it/errori/4563004"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "observado"
   },
   {
    "code": "2859043",
@@ -680,7 +738,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2859043",
     "it": "https://waiaconnect.com/it/errori/2859043"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1690114",
@@ -721,7 +780,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1690114",
     "it": "https://waiaconnect.com/it/errori/1690114"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2388091",
@@ -764,7 +824,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2388091",
     "it": "https://waiaconnect.com/it/errori/2388091"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2388367",
@@ -805,7 +866,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2388367",
     "it": "https://waiaconnect.com/it/errori/2388367"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "141006",
@@ -842,7 +904,8 @@
     "pt": "https://waiaconnect.com/pt/erros/141006",
     "it": "https://waiaconnect.com/it/errori/141006"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "observado"
   },
   {
    "code": "141010",
@@ -879,7 +942,8 @@
     "pt": "https://waiaconnect.com/pt/erros/141010",
     "it": "https://waiaconnect.com/it/errori/141010"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "observado"
   },
   {
    "code": "131005",
@@ -920,7 +984,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131005",
     "it": "https://waiaconnect.com/it/errori/131005"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131009",
@@ -961,7 +1026,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131009",
     "it": "https://waiaconnect.com/it/errori/131009"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131042",
@@ -1002,7 +1068,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131042",
     "it": "https://waiaconnect.com/it/errori/131042"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131047",
@@ -1043,7 +1110,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131047",
     "it": "https://waiaconnect.com/it/errori/131047"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131026",
@@ -1084,7 +1152,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131026",
     "it": "https://waiaconnect.com/it/errori/131026"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "132000",
@@ -1125,7 +1194,8 @@
     "pt": "https://waiaconnect.com/pt/erros/132000",
     "it": "https://waiaconnect.com/it/errori/132000"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "132012",
@@ -1166,7 +1236,8 @@
     "pt": "https://waiaconnect.com/pt/erros/132012",
     "it": "https://waiaconnect.com/it/errori/132012"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "132001",
@@ -1207,7 +1278,8 @@
     "pt": "https://waiaconnect.com/pt/erros/132001",
     "it": "https://waiaconnect.com/it/errori/132001"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "132018",
@@ -1248,7 +1320,8 @@
     "pt": "https://waiaconnect.com/pt/erros/132018",
     "it": "https://waiaconnect.com/it/errori/132018"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131052",
@@ -1289,7 +1362,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131052",
     "it": "https://waiaconnect.com/it/errori/131052"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131053",
@@ -1330,7 +1404,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131053",
     "it": "https://waiaconnect.com/it/errori/131053"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131048",
@@ -1371,7 +1446,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131048",
     "it": "https://waiaconnect.com/it/errori/131048"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131049",
@@ -1412,7 +1488,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131049",
     "it": "https://waiaconnect.com/it/errori/131049"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131056",
@@ -1453,7 +1530,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131056",
     "it": "https://waiaconnect.com/it/errori/131056"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "130472",
@@ -1494,7 +1572,8 @@
     "pt": "https://waiaconnect.com/pt/erros/130472",
     "it": "https://waiaconnect.com/it/errori/130472"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "130403",
@@ -1535,7 +1614,8 @@
     "pt": "https://waiaconnect.com/pt/erros/130403",
     "it": "https://waiaconnect.com/it/errori/130403"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "130497",
@@ -1576,7 +1656,8 @@
     "pt": "https://waiaconnect.com/pt/erros/130497",
     "it": "https://waiaconnect.com/it/errori/130497"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131031",
@@ -1617,7 +1698,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131031",
     "it": "https://waiaconnect.com/it/errori/131031"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131000",
@@ -1658,7 +1740,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131000",
     "it": "https://waiaconnect.com/it/errori/131000"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131008",
@@ -1699,7 +1782,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131008",
     "it": "https://waiaconnect.com/it/errori/131008"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "100",
@@ -1740,7 +1824,8 @@
     "pt": "https://waiaconnect.com/pt/erros/100",
     "it": "https://waiaconnect.com/it/errori/100"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "10",
@@ -1781,7 +1866,8 @@
     "pt": "https://waiaconnect.com/pt/erros/10",
     "it": "https://waiaconnect.com/it/errori/10"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2593184",
@@ -1818,7 +1904,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2593184",
     "it": "https://waiaconnect.com/it/errori/2593184"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "observado"
   },
   {
    "code": "0",
@@ -1859,7 +1946,8 @@
     "pt": "https://waiaconnect.com/pt/erros/0",
     "it": "https://waiaconnect.com/it/errori/0"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3",
@@ -1900,7 +1988,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3",
     "it": "https://waiaconnect.com/it/errori/3"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "190",
@@ -1941,7 +2030,8 @@
     "pt": "https://waiaconnect.com/pt/erros/190",
     "it": "https://waiaconnect.com/it/errori/190"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "200",
@@ -1982,7 +2072,8 @@
     "pt": "https://waiaconnect.com/pt/erros/200",
     "it": "https://waiaconnect.com/it/errori/200"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "368",
@@ -2023,7 +2114,8 @@
     "pt": "https://waiaconnect.com/pt/erros/368",
     "it": "https://waiaconnect.com/it/errori/368"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "4",
@@ -2064,7 +2156,8 @@
     "pt": "https://waiaconnect.com/pt/erros/4",
     "it": "https://waiaconnect.com/it/errori/4"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "80007",
@@ -2105,7 +2198,8 @@
     "pt": "https://waiaconnect.com/pt/erros/80007",
     "it": "https://waiaconnect.com/it/errori/80007"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "130429",
@@ -2146,7 +2240,8 @@
     "pt": "https://waiaconnect.com/pt/erros/130429",
     "it": "https://waiaconnect.com/it/errori/130429"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131057",
@@ -2187,7 +2282,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131057",
     "it": "https://waiaconnect.com/it/errori/131057"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131064",
@@ -2228,7 +2324,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131064",
     "it": "https://waiaconnect.com/it/errori/131064"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131016",
@@ -2269,7 +2366,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131016",
     "it": "https://waiaconnect.com/it/errori/131016"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131021",
@@ -2310,7 +2408,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131021",
     "it": "https://waiaconnect.com/it/errori/131021"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131037",
@@ -2351,7 +2450,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131037",
     "it": "https://waiaconnect.com/it/errori/131037"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131045",
@@ -2392,7 +2492,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131045",
     "it": "https://waiaconnect.com/it/errori/131045"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131050",
@@ -2433,7 +2534,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131050",
     "it": "https://waiaconnect.com/it/errori/131050"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131051",
@@ -2474,7 +2576,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131051",
     "it": "https://waiaconnect.com/it/errori/131051"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131060",
@@ -2511,7 +2614,46 @@
     "pt": "https://waiaconnect.com/pt/erros/131060",
     "it": "https://waiaconnect.com/it/errori/131060"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "observado"
+  },
+  {
+   "code": "131070",
+   "family": "Observed when sending (not on Meta's pages)",
+   "sources": [],
+   "sourceUrls": [],
+   "official": false,
+   "scope": "sending",
+   "category": "account",
+   "retryable": false,
+   "retryAfterSeconds": null,
+   "responsible": "meta",
+   "title": {
+    "es": "Otra app controla la conversación",
+    "en": "Another app controls the thread",
+    "pt": "Outro app controla a conversa",
+    "it": "Un'altra app controlla la conversazione"
+   },
+   "explanation": {
+    "es": "Meta no documenta este código. Esto es lo que devolvió al rechazar el envío: «Message failed to send because another app is controlling this thread now» (otra app controla ahora esta conversación). Lo vimos en mensajes de texto enviados por la API, rechazados al enviar.",
+    "en": "Meta doesn't document this code. This is what it returned when rejecting the send: «Message failed to send because another app is controlling this thread now». We saw it on text messages sent through the API, rejected at send time.",
+    "pt": "A Meta não documenta este código. Isto é o que ela devolveu ao recusar o envio: «Message failed to send because another app is controlling this thread now» (outro app controla agora esta conversa). Vimos em mensagens de texto enviadas pela API, recusadas no envio.",
+    "it": "Meta non documenta questo codice. Ecco cosa ha restituito rifiutando l'invio: «Message failed to send because another app is controlling this thread now» (un'altra app controlla ora questa conversazione). L'abbiamo visto su messaggi di testo inviati tramite l'API, rifiutati all'invio."
+   },
+   "action": {
+    "es": "Meta no da la causa ni la solución. En lo que vimos, reintentar igual volvió a fallar. Escribinos con el ID del mensaje para revisarlo.",
+    "en": "Meta gives no cause or fix. In what we saw, retrying as is failed again. Contact us with the message ID so we can look into it.",
+    "pt": "A Meta não dá a causa nem a solução. No que vimos, tentar de novo igual voltou a falhar. Fale com a gente com o ID da mensagem para revisarmos.",
+    "it": "Meta non indica né la causa né la soluzione. In quello che abbiamo visto, riprovare uguale è fallito di nuovo. Scrivici con l'ID del messaggio per verificarlo."
+   },
+   "url": {
+    "es": "https://waiaconnect.com/errores/131070",
+    "en": "https://waiaconnect.com/en/errors/131070",
+    "pt": "https://waiaconnect.com/pt/erros/131070",
+    "it": "https://waiaconnect.com/it/errori/131070"
+   },
+   "verifiedOn": "2026-11-30",
+   "origen": "observado"
   },
   {
    "code": "135000",
@@ -2552,7 +2694,8 @@
     "pt": "https://waiaconnect.com/pt/erros/135000",
     "it": "https://waiaconnect.com/it/errori/135000"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131063",
@@ -2593,7 +2736,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131063",
     "it": "https://waiaconnect.com/it/errori/131063"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "132005",
@@ -2634,7 +2778,8 @@
     "pt": "https://waiaconnect.com/pt/erros/132005",
     "it": "https://waiaconnect.com/it/errori/132005"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "132007",
@@ -2675,7 +2820,8 @@
     "pt": "https://waiaconnect.com/pt/erros/132007",
     "it": "https://waiaconnect.com/it/errori/132007"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "132015",
@@ -2716,7 +2862,8 @@
     "pt": "https://waiaconnect.com/pt/erros/132015",
     "it": "https://waiaconnect.com/it/errori/132015"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "132016",
@@ -2757,7 +2904,8 @@
     "pt": "https://waiaconnect.com/pt/erros/132016",
     "it": "https://waiaconnect.com/it/errori/132016"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "132068",
@@ -2798,7 +2946,8 @@
     "pt": "https://waiaconnect.com/pt/erros/132068",
     "it": "https://waiaconnect.com/it/errori/132068"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "132069",
@@ -2839,7 +2988,8 @@
     "pt": "https://waiaconnect.com/pt/erros/132069",
     "it": "https://waiaconnect.com/it/errori/132069"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "133005",
@@ -2880,7 +3030,8 @@
     "pt": "https://waiaconnect.com/pt/erros/133005",
     "it": "https://waiaconnect.com/it/errori/133005"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "133006",
@@ -2921,7 +3072,8 @@
     "pt": "https://waiaconnect.com/pt/erros/133006",
     "it": "https://waiaconnect.com/it/errori/133006"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "133008",
@@ -2962,7 +3114,8 @@
     "pt": "https://waiaconnect.com/pt/erros/133008",
     "it": "https://waiaconnect.com/it/errori/133008"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "133010",
@@ -3003,7 +3156,8 @@
     "pt": "https://waiaconnect.com/pt/erros/133010",
     "it": "https://waiaconnect.com/it/errori/133010"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2593107",
@@ -3044,7 +3198,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2593107",
     "it": "https://waiaconnect.com/it/errori/2593107"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2593108",
@@ -3085,7 +3240,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2593108",
     "it": "https://waiaconnect.com/it/errori/2593108"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "200-299",
@@ -3126,7 +3282,8 @@
     "pt": "https://waiaconnect.com/pt/erros/200-299",
     "it": "https://waiaconnect.com/it/errori/200-299"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2388039",
@@ -3167,7 +3324,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2388039",
     "it": "https://waiaconnect.com/it/errori/2388039"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2388040",
@@ -3208,7 +3366,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2388040",
     "it": "https://waiaconnect.com/it/errori/2388040"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2388047",
@@ -3249,7 +3408,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2388047",
     "it": "https://waiaconnect.com/it/errori/2388047"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2388072",
@@ -3290,7 +3450,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2388072",
     "it": "https://waiaconnect.com/it/errori/2388072"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2388073",
@@ -3331,7 +3492,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2388073",
     "it": "https://waiaconnect.com/it/errori/2388073"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2388293",
@@ -3372,7 +3534,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2388293",
     "it": "https://waiaconnect.com/it/errori/2388293"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2388299",
@@ -3413,7 +3576,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2388299",
     "it": "https://waiaconnect.com/it/errori/2388299"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2388019",
@@ -3454,7 +3618,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2388019",
     "it": "https://waiaconnect.com/it/errori/2388019"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2388012",
@@ -3495,7 +3660,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2388012",
     "it": "https://waiaconnect.com/it/errori/2388012"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2388093",
@@ -3538,7 +3704,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2388093",
     "it": "https://waiaconnect.com/it/errori/2388093"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2388103",
@@ -3579,7 +3746,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2388103",
     "it": "https://waiaconnect.com/it/errori/2388103"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2494100",
@@ -3620,7 +3788,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2494100",
     "it": "https://waiaconnect.com/it/errori/2494100"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "200005",
@@ -3661,7 +3830,8 @@
     "pt": "https://waiaconnect.com/pt/erros/200005",
     "it": "https://waiaconnect.com/it/errori/200005"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "200006",
@@ -3702,7 +3872,8 @@
     "pt": "https://waiaconnect.com/pt/erros/200006",
     "it": "https://waiaconnect.com/it/errori/200006"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "200007",
@@ -3743,7 +3914,8 @@
     "pt": "https://waiaconnect.com/pt/erros/200007",
     "it": "https://waiaconnect.com/it/errori/200007"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2593079",
@@ -3784,7 +3956,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2593079",
     "it": "https://waiaconnect.com/it/errori/2593079"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2593085",
@@ -3825,7 +3998,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2593085",
     "it": "https://waiaconnect.com/it/errori/2593085"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "133016",
@@ -3866,7 +4040,8 @@
     "pt": "https://waiaconnect.com/pt/erros/133016",
     "it": "https://waiaconnect.com/it/errori/133016"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1",
@@ -3907,7 +4082,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1",
     "it": "https://waiaconnect.com/it/errori/1"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2",
@@ -3948,7 +4124,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2",
     "it": "https://waiaconnect.com/it/errori/2"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "33",
@@ -3989,7 +4166,8 @@
     "pt": "https://waiaconnect.com/pt/erros/33",
     "it": "https://waiaconnect.com/it/errori/33"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "133000",
@@ -4030,7 +4208,8 @@
     "pt": "https://waiaconnect.com/pt/erros/133000",
     "it": "https://waiaconnect.com/it/errori/133000"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "133004",
@@ -4071,7 +4250,8 @@
     "pt": "https://waiaconnect.com/pt/erros/133004",
     "it": "https://waiaconnect.com/it/errori/133004"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "133009",
@@ -4112,7 +4292,8 @@
     "pt": "https://waiaconnect.com/pt/erros/133009",
     "it": "https://waiaconnect.com/it/errori/133009"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "133015",
@@ -4153,7 +4334,8 @@
     "pt": "https://waiaconnect.com/pt/erros/133015",
     "it": "https://waiaconnect.com/it/errori/133015"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "134011",
@@ -4194,7 +4376,8 @@
     "pt": "https://waiaconnect.com/pt/erros/134011",
     "it": "https://waiaconnect.com/it/errori/134011"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131055",
@@ -4235,7 +4418,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131055",
     "it": "https://waiaconnect.com/it/errori/131055"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "131066",
@@ -4276,7 +4460,8 @@
     "pt": "https://waiaconnect.com/pt/erros/131066",
     "it": "https://waiaconnect.com/it/errori/131066"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "134100",
@@ -4317,7 +4502,8 @@
     "pt": "https://waiaconnect.com/pt/erros/134100",
     "it": "https://waiaconnect.com/it/errori/134100"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "134101",
@@ -4358,7 +4544,8 @@
     "pt": "https://waiaconnect.com/pt/erros/134101",
     "it": "https://waiaconnect.com/it/errori/134101"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "134102",
@@ -4399,7 +4586,8 @@
     "pt": "https://waiaconnect.com/pt/erros/134102",
     "it": "https://waiaconnect.com/it/errori/134102"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1752041",
@@ -4440,7 +4628,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1752041",
     "it": "https://waiaconnect.com/it/errori/1752041"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2655081",
@@ -4481,7 +4670,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655081",
     "it": "https://waiaconnect.com/it/errori/2655081"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2655055",
@@ -4522,7 +4712,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655055",
     "it": "https://waiaconnect.com/it/errori/2655055"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1752004",
@@ -4563,7 +4754,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1752004",
     "it": "https://waiaconnect.com/it/errori/1752004"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1752140",
@@ -4604,7 +4796,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1752140",
     "it": "https://waiaconnect.com/it/errori/1752140"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2455008",
@@ -4645,7 +4838,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2455008",
     "it": "https://waiaconnect.com/it/errori/2455008"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2494149",
@@ -4686,7 +4880,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2494149",
     "it": "https://waiaconnect.com/it/errori/2494149"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2446325",
@@ -4727,7 +4922,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2446325",
     "it": "https://waiaconnect.com/it/errori/2446325"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1690214",
@@ -4768,7 +4964,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1690214",
     "it": "https://waiaconnect.com/it/errori/1690214"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2388098",
@@ -4809,7 +5006,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2388098",
     "it": "https://waiaconnect.com/it/errori/2388098"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1752089",
@@ -4850,7 +5048,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1752089",
     "it": "https://waiaconnect.com/it/errori/1752089"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2494067",
@@ -4891,7 +5090,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2494067",
     "it": "https://waiaconnect.com/it/errori/2494067"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1690089",
@@ -4932,7 +5132,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1690089",
     "it": "https://waiaconnect.com/it/errori/1690089"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1690091",
@@ -4973,7 +5174,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1690091",
     "it": "https://waiaconnect.com/it/errori/1690091"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1690062",
@@ -5014,7 +5216,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1690062",
     "it": "https://waiaconnect.com/it/errori/1690062"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2593010",
@@ -5055,7 +5258,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2593010",
     "it": "https://waiaconnect.com/it/errori/2593010"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3771014",
@@ -5096,7 +5300,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3771014",
     "it": "https://waiaconnect.com/it/errori/3771014"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2388010",
@@ -5137,7 +5342,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2388010",
     "it": "https://waiaconnect.com/it/errori/2388010"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2388009",
@@ -5178,7 +5384,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2388009",
     "it": "https://waiaconnect.com/it/errori/2388009"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1690090",
@@ -5219,7 +5426,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1690090",
     "it": "https://waiaconnect.com/it/errori/1690090"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2655091",
@@ -5260,7 +5468,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655091",
     "it": "https://waiaconnect.com/it/errori/2655091"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441062",
@@ -5301,7 +5510,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441062",
     "it": "https://waiaconnect.com/it/errori/3441062"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441041",
@@ -5342,7 +5552,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441041",
     "it": "https://waiaconnect.com/it/errori/3441041"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2655127",
@@ -5383,7 +5594,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655127",
     "it": "https://waiaconnect.com/it/errori/2655127"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441103",
@@ -5424,7 +5636,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441103",
     "it": "https://waiaconnect.com/it/errori/3441103"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441077",
@@ -5465,7 +5678,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441077",
     "it": "https://waiaconnect.com/it/errori/3441077"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2655095",
@@ -5506,7 +5720,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655095",
     "it": "https://waiaconnect.com/it/errori/2655095"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2655048",
@@ -5547,7 +5762,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655048",
     "it": "https://waiaconnect.com/it/errori/2655048"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441042",
@@ -5588,7 +5804,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441042",
     "it": "https://waiaconnect.com/it/errori/3441042"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441091",
@@ -5629,7 +5846,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441091",
     "it": "https://waiaconnect.com/it/errori/3441091"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2655123",
@@ -5670,7 +5888,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655123",
     "it": "https://waiaconnect.com/it/errori/2655123"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2655082",
@@ -5711,7 +5930,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655082",
     "it": "https://waiaconnect.com/it/errori/2655082"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441049",
@@ -5752,7 +5972,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441049",
     "it": "https://waiaconnect.com/it/errori/3441049"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441079",
@@ -5793,7 +6014,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441079",
     "it": "https://waiaconnect.com/it/errori/3441079"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441095",
@@ -5834,7 +6056,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441095",
     "it": "https://waiaconnect.com/it/errori/3441095"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441047",
@@ -5875,7 +6098,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441047",
     "it": "https://waiaconnect.com/it/errori/3441047"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441104",
@@ -5916,7 +6140,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441104",
     "it": "https://waiaconnect.com/it/errori/3441104"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "4563015",
@@ -5957,7 +6182,8 @@
     "pt": "https://waiaconnect.com/pt/erros/4563015",
     "it": "https://waiaconnect.com/it/errori/4563015"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2655094",
@@ -5998,7 +6224,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655094",
     "it": "https://waiaconnect.com/it/errori/2655094"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2655111",
@@ -6039,7 +6266,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655111",
     "it": "https://waiaconnect.com/it/errori/2655111"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441107",
@@ -6080,7 +6308,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441107",
     "it": "https://waiaconnect.com/it/errori/3441107"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441055",
@@ -6121,7 +6350,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441055",
     "it": "https://waiaconnect.com/it/errori/3441055"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441093",
@@ -6162,7 +6392,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441093",
     "it": "https://waiaconnect.com/it/errori/3441093"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2655084",
@@ -6203,7 +6434,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655084",
     "it": "https://waiaconnect.com/it/errori/2655084"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2655086",
@@ -6244,7 +6476,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655086",
     "it": "https://waiaconnect.com/it/errori/2655086"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441100",
@@ -6285,7 +6518,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441100",
     "it": "https://waiaconnect.com/it/errori/3441100"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441065",
@@ -6326,7 +6560,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441065",
     "it": "https://waiaconnect.com/it/errori/3441065"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441112",
@@ -6367,7 +6602,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441112",
     "it": "https://waiaconnect.com/it/errori/3441112"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441113",
@@ -6408,7 +6644,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441113",
     "it": "https://waiaconnect.com/it/errori/3441113"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441126",
@@ -6449,7 +6686,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441126",
     "it": "https://waiaconnect.com/it/errori/3441126"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441127",
@@ -6490,7 +6728,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441127",
     "it": "https://waiaconnect.com/it/errori/3441127"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441130",
@@ -6531,7 +6770,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441130",
     "it": "https://waiaconnect.com/it/errori/3441130"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441144",
@@ -6572,7 +6812,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441144",
     "it": "https://waiaconnect.com/it/errori/3441144"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441145",
@@ -6613,7 +6854,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441145",
     "it": "https://waiaconnect.com/it/errori/3441145"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441146",
@@ -6654,7 +6896,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441146",
     "it": "https://waiaconnect.com/it/errori/3441146"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441147",
@@ -6695,7 +6938,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441147",
     "it": "https://waiaconnect.com/it/errori/3441147"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441148",
@@ -6736,7 +6980,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441148",
     "it": "https://waiaconnect.com/it/errori/3441148"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441149",
@@ -6777,7 +7022,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441149",
     "it": "https://waiaconnect.com/it/errori/3441149"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441150",
@@ -6818,7 +7064,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441150",
     "it": "https://waiaconnect.com/it/errori/3441150"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441151",
@@ -6859,7 +7106,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441151",
     "it": "https://waiaconnect.com/it/errori/3441151"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441152",
@@ -6900,7 +7148,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441152",
     "it": "https://waiaconnect.com/it/errori/3441152"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441159",
@@ -6941,7 +7190,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441159",
     "it": "https://waiaconnect.com/it/errori/3441159"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441164",
@@ -6982,7 +7232,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441164",
     "it": "https://waiaconnect.com/it/errori/3441164"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2593037",
@@ -7023,7 +7274,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2593037",
     "it": "https://waiaconnect.com/it/errori/2593037"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2593039",
@@ -7064,7 +7316,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2593039",
     "it": "https://waiaconnect.com/it/errori/2593039"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2494158",
@@ -7105,7 +7358,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2494158",
     "it": "https://waiaconnect.com/it/errori/2494158"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441101",
@@ -7146,7 +7400,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441101",
     "it": "https://waiaconnect.com/it/errori/3441101"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441082",
@@ -7187,7 +7442,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441082",
     "it": "https://waiaconnect.com/it/errori/3441082"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441083",
@@ -7228,7 +7484,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441083",
     "it": "https://waiaconnect.com/it/errori/3441083"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441084",
@@ -7269,7 +7526,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441084",
     "it": "https://waiaconnect.com/it/errori/3441084"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441085",
@@ -7310,7 +7568,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441085",
     "it": "https://waiaconnect.com/it/errori/3441085"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441114",
@@ -7351,7 +7610,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441114",
     "it": "https://waiaconnect.com/it/errori/3441114"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441115",
@@ -7392,7 +7652,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441115",
     "it": "https://waiaconnect.com/it/errori/3441115"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441140",
@@ -7433,7 +7694,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441140",
     "it": "https://waiaconnect.com/it/errori/3441140"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441141",
@@ -7474,7 +7736,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441141",
     "it": "https://waiaconnect.com/it/errori/3441141"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2494030",
@@ -7515,7 +7778,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2494030",
     "it": "https://waiaconnect.com/it/errori/2494030"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2494143",
@@ -7556,7 +7820,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2494143",
     "it": "https://waiaconnect.com/it/errori/2494143"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441051",
@@ -7597,7 +7862,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441051",
     "it": "https://waiaconnect.com/it/errori/3441051"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2655011",
@@ -7638,7 +7904,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655011",
     "it": "https://waiaconnect.com/it/errori/2655011"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2388002",
@@ -7679,7 +7946,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2388002",
     "it": "https://waiaconnect.com/it/errori/2388002"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441110",
@@ -7720,7 +7988,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441110",
     "it": "https://waiaconnect.com/it/errori/3441110"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441131",
@@ -7761,7 +8030,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441131",
     "it": "https://waiaconnect.com/it/errori/3441131"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441132",
@@ -7802,7 +8072,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441132",
     "it": "https://waiaconnect.com/it/errori/3441132"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441134",
@@ -7843,7 +8114,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441134",
     "it": "https://waiaconnect.com/it/errori/3441134"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2655076",
@@ -7884,7 +8156,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655076",
     "it": "https://waiaconnect.com/it/errori/2655076"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441111",
@@ -7925,7 +8198,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441111",
     "it": "https://waiaconnect.com/it/errori/3441111"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441133",
@@ -7966,7 +8240,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441133",
     "it": "https://waiaconnect.com/it/errori/3441133"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2655005",
@@ -8007,7 +8282,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655005",
     "it": "https://waiaconnect.com/it/errori/2655005"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441046",
@@ -8048,7 +8324,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441046",
     "it": "https://waiaconnect.com/it/errori/3441046"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1390006",
@@ -8089,7 +8366,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1390006",
     "it": "https://waiaconnect.com/it/errori/1390006"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1675004",
@@ -8130,7 +8408,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1675004",
     "it": "https://waiaconnect.com/it/errori/1675004"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1390008",
@@ -8171,7 +8450,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1390008",
     "it": "https://waiaconnect.com/it/errori/1390008"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2655049",
@@ -8212,7 +8492,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655049",
     "it": "https://waiaconnect.com/it/errori/2655049"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2494029",
@@ -8253,7 +8534,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2494029",
     "it": "https://waiaconnect.com/it/errori/2494029"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441117",
@@ -8294,7 +8576,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441117",
     "it": "https://waiaconnect.com/it/errori/3441117"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2593072",
@@ -8335,7 +8618,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2593072",
     "it": "https://waiaconnect.com/it/errori/2593072"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2494028",
@@ -8376,7 +8660,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2494028",
     "it": "https://waiaconnect.com/it/errori/2494028"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2494091",
@@ -8417,7 +8702,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2494091",
     "it": "https://waiaconnect.com/it/errori/2494091"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2494120",
@@ -8458,7 +8744,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2494120",
     "it": "https://waiaconnect.com/it/errori/2494120"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2494119",
@@ -8499,7 +8786,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2494119",
     "it": "https://waiaconnect.com/it/errori/2494119"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441118",
@@ -8540,7 +8828,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441118",
     "it": "https://waiaconnect.com/it/errori/3441118"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2494027",
@@ -8581,7 +8870,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2494027",
     "it": "https://waiaconnect.com/it/errori/2494027"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2593074",
@@ -8622,7 +8912,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2593074",
     "it": "https://waiaconnect.com/it/errori/2593074"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2655113",
@@ -8663,7 +8954,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655113",
     "it": "https://waiaconnect.com/it/errori/2655113"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2655114",
@@ -8704,7 +8996,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655114",
     "it": "https://waiaconnect.com/it/errori/2655114"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1675030",
@@ -8745,7 +9038,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1675030",
     "it": "https://waiaconnect.com/it/errori/1675030"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441119",
@@ -8786,7 +9080,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441119",
     "it": "https://waiaconnect.com/it/errori/3441119"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441120",
@@ -8827,7 +9122,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441120",
     "it": "https://waiaconnect.com/it/errori/3441120"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441121",
@@ -8868,7 +9164,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441121",
     "it": "https://waiaconnect.com/it/errori/3441121"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1675012",
@@ -8909,7 +9206,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1675012",
     "it": "https://waiaconnect.com/it/errori/1675012"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2593030",
@@ -8950,7 +9248,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2593030",
     "it": "https://waiaconnect.com/it/errori/2593030"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1357053",
@@ -8991,7 +9290,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1357053",
     "it": "https://waiaconnect.com/it/errori/1357053"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1752224",
@@ -9032,7 +9332,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1752224",
     "it": "https://waiaconnect.com/it/errori/1752224"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1752206",
@@ -9073,7 +9374,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1752206",
     "it": "https://waiaconnect.com/it/errori/1752206"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441003",
@@ -9114,7 +9416,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441003",
     "it": "https://waiaconnect.com/it/errori/3441003"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441102",
@@ -9155,7 +9458,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441102",
     "it": "https://waiaconnect.com/it/errori/3441102"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2593035",
@@ -9196,7 +9500,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2593035",
     "it": "https://waiaconnect.com/it/errori/2593035"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "4056009",
@@ -9237,7 +9542,8 @@
     "pt": "https://waiaconnect.com/pt/erros/4056009",
     "it": "https://waiaconnect.com/it/errori/4056009"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1690061",
@@ -9278,7 +9584,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1690061",
     "it": "https://waiaconnect.com/it/errori/1690061"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1349246",
@@ -9319,7 +9626,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1349246",
     "it": "https://waiaconnect.com/it/errori/1349246"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441136",
@@ -9360,7 +9668,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441136",
     "it": "https://waiaconnect.com/it/errori/3441136"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441129",
@@ -9401,7 +9710,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441129",
     "it": "https://waiaconnect.com/it/errori/3441129"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441138",
@@ -9442,7 +9752,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441138",
     "it": "https://waiaconnect.com/it/errori/3441138"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441156",
@@ -9483,7 +9794,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441156",
     "it": "https://waiaconnect.com/it/errori/3441156"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441163",
@@ -9524,7 +9836,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441163",
     "it": "https://waiaconnect.com/it/errori/3441163"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2655069",
@@ -9565,7 +9878,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655069",
     "it": "https://waiaconnect.com/it/errori/2655069"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2494102",
@@ -9606,7 +9920,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2494102",
     "it": "https://waiaconnect.com/it/errori/2494102"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2655089",
@@ -9647,7 +9962,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2655089",
     "it": "https://waiaconnect.com/it/errori/2655089"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441040",
@@ -9688,7 +10004,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441040",
     "it": "https://waiaconnect.com/it/errori/3441040"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441116",
@@ -9729,7 +10046,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441116",
     "it": "https://waiaconnect.com/it/errori/3441116"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441109",
@@ -9770,7 +10088,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441109",
     "it": "https://waiaconnect.com/it/errori/3441109"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441092",
@@ -9811,7 +10130,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441092",
     "it": "https://waiaconnect.com/it/errori/3441092"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2388107",
@@ -9852,7 +10172,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2388107",
     "it": "https://waiaconnect.com/it/errori/2388107"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441088",
@@ -9893,7 +10214,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441088",
     "it": "https://waiaconnect.com/it/errori/3441088"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2859015",
@@ -9934,7 +10256,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2859015",
     "it": "https://waiaconnect.com/it/errori/2859015"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1784028",
@@ -9975,7 +10298,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1784028",
     "it": "https://waiaconnect.com/it/errori/1784028"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1404163",
@@ -10016,7 +10340,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1404163",
     "it": "https://waiaconnect.com/it/errori/1404163"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1690181",
@@ -10057,7 +10382,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1690181",
     "it": "https://waiaconnect.com/it/errori/1690181"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "1752069",
@@ -10098,7 +10424,8 @@
     "pt": "https://waiaconnect.com/pt/erros/1752069",
     "it": "https://waiaconnect.com/it/errori/1752069"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2859009",
@@ -10139,7 +10466,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2859009",
     "it": "https://waiaconnect.com/it/errori/2859009"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2859030",
@@ -10180,7 +10508,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2859030",
     "it": "https://waiaconnect.com/it/errori/2859030"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "3441086",
@@ -10221,7 +10550,8 @@
     "pt": "https://waiaconnect.com/pt/erros/3441086",
     "it": "https://waiaconnect.com/it/errori/3441086"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "2136001",
@@ -10262,7 +10592,8 @@
     "pt": "https://waiaconnect.com/pt/erros/2136001",
     "it": "https://waiaconnect.com/it/errori/2136001"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "4612001",
@@ -10303,7 +10634,8 @@
     "pt": "https://waiaconnect.com/pt/erros/4612001",
     "it": "https://waiaconnect.com/it/errori/4612001"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "141002",
@@ -10344,7 +10676,8 @@
     "pt": "https://waiaconnect.com/pt/erros/141002",
     "it": "https://waiaconnect.com/it/errori/141002"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "138024",
@@ -10385,7 +10718,8 @@
     "pt": "https://waiaconnect.com/pt/erros/138024",
     "it": "https://waiaconnect.com/it/errori/138024"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   },
   {
    "code": "138025",
@@ -10426,7 +10760,8 @@
     "pt": "https://waiaconnect.com/pt/erros/138025",
     "it": "https://waiaconnect.com/it/errori/138025"
    },
-   "verifiedOn": "2026-11-30"
+   "verifiedOn": "2026-11-30",
+   "origen": "oficial"
   }
  ]
 }

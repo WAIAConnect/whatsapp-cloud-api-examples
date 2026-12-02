@@ -14,6 +14,8 @@ export interface MetaErrorExplanation {
   url: string;
   sourceUrls: string[];
   verifiedOn: string;
+  /** "oficial" = on Meta's official pages; "observado" = not on them, observed by WAIA Connect (same as `official`). */
+  origen: "oficial" | "observado";
 }
 export function explainMetaError(code: string | number, lang?: Lang): MetaErrorExplanation | null;
 export function retryDecision(code: string | number): { retry: boolean; afterSeconds: number | null; reason: string };
