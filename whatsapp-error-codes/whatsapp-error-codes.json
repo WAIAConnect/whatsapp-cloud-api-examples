@@ -1639,16 +1639,16 @@
     "it": "Non si può scrivere a quel paese"
    },
    "explanation": {
-    "es": "Meta no deja a esta cuenta escribir a usuarios de ese país.",
-    "en": "Meta doesn't let this account message users in that country.",
-    "pt": "A Meta não deixa esta conta escrever para usuários desse país.",
-    "it": "Meta non consente a questo account di scrivere a utenti di quel paese."
+    "es": "Meta restringió tu cuenta de WhatsApp Business para escribir a usuarios de ese país (130497). No es una falla de Connect.",
+    "en": "Meta restricted your WhatsApp Business account from messaging users in that country (130497). It isn't a Connect failure.",
+    "pt": "A Meta restringiu a sua conta do WhatsApp Business para escrever a usuários desse país (130497). Não é uma falha do Connect.",
+    "it": "Meta ha limitato il tuo account WhatsApp Business: non può scrivere a utenti di quel paese (130497). Non è un errore di Connect."
    },
    "action": {
-    "es": "Es una restricción de Meta por país: no se destraba desde Connect; consultar a Meta si corresponde.",
-    "en": "It's a Meta country restriction: it can't be lifted from Connect; ask Meta if it applies.",
-    "pt": "É uma restrição da Meta por país: não se libera pelo Connect; consultar a Meta se for o caso.",
-    "it": "È una restrizione di Meta per paese: non si sblocca da Connect; chiedere a Meta se applicabile."
+    "es": "Revisá el estado de la cuenta en Meta (Business Support Home, o la cuenta de WhatsApp Business › Calidad y límites) y apelá si corresponde.",
+    "en": "Check the account status in Meta (Business Support Home, or WhatsApp Business account › Quality and limits) and appeal if it applies.",
+    "pt": "Veja o status da conta na Meta (Business Support Home, ou a conta do WhatsApp Business › Qualidade e limites) e recorra se for o caso.",
+    "it": "Controlla lo stato dell'account in Meta (Business Support Home, o l'account WhatsApp Business › Qualità e limiti) e fai ricorso se applicabile."
    },
    "url": {
     "es": "https://waiaconnect.com/errores/130497",
